@@ -156,7 +156,7 @@ const navPlacementClass =
         <nav aria-label="Mobile navigation">
           <ul class="flex flex-col gap-1.5">
             {
-              links.map(({ text, href, links }) => (
+              links.map(({ text, href, links }, linkIndex) => (
                 <li>
                   {!links?.length ? (
                     <a
@@ -170,12 +170,21 @@ const navPlacementClass =
                       {text}
                     </a>
                   ) : (
-                    <details class="group rounded-lg border border-[var(--hta-border)] bg-[var(--hta-surface)]">
-                      <summary class="hta-nav-link hta-focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md px-3.5 py-3 text-base">
+                    <details
+                      id={`${id}-mobile-disclosure-${linkIndex}`}
+                      class="group rounded-lg border border-[var(--hta-border)] bg-[var(--hta-surface)]"
+                      data-aw-disclosure
+                    >
+                      <summary
+                        class="hta-nav-link hta-focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md px-3.5 py-3 text-base"
+                        role="button"
+                        aria-expanded="false"
+                        aria-controls={`${id}-mobile-menu-${linkIndex}`}
+                      >
                         <span>{text}</span>
                         <Icon name="tabler:chevron-down" class="w-4 h-4 transition group-open:rotate-180" />
                       </summary>
-                      <ul class="pb-2 px-2">
+                      <ul id={`${id}-mobile-menu-${linkIndex}`} class="pb-2 px-2">
                         {links.map(({ text: text2, href: href2 }) => (
                           <li>
                             <a
