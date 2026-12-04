@@ -63,6 +63,10 @@
         document.body.classList.toggle('overflow-hidden', isOpen);
       });
 
+      attachEvent('[data-aw-disclosure]', 'toggle', function (_, elem) {
+        elem.querySelector('summary')?.setAttribute('aria-expanded', String(elem.open));
+      });
+
       attachEvent('#header .dropdown', 'mouseenter', function (_, elem) {
         elem.querySelector('button[aria-haspopup]')?.setAttribute('aria-expanded', 'true');
       });
