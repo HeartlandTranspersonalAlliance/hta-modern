@@ -3,7 +3,11 @@ import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/ui/Button.astro';
 import { getPermalink } from '~/utils/permalinks';
 
-const metadata = { title: 'Board Application' };
+const metadata = {
+  title: 'Board Application',
+  description:
+    'Apply to serve on the Heartland Transpersonal Alliance board and help steward community, education, integration, and harm-reduction programs.',
+};
 const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSc0Pj5z_OkO5SkjWi8jH2iyhtAc7Y6epPmPq6MrngoglqHQqA/viewform';
 const questions = [
   'Your name and email address.',
