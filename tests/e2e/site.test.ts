@@ -117,6 +117,7 @@ for (const path of [
   '/pricing',
   '/services',
   '/war-on-drugs',
+  '/restorative-justice',
   '/bylaws',
   '/code-of-conduct',
 ]) {
@@ -230,7 +231,7 @@ for (const viewport of [
   });
 }
 
-test('governance pages are reachable and cross-linked', async ({ page }, testInfo) => {
+test('governance and public education pages are reachable and cross-linked', async ({ page }, testInfo) => {
   await page.goto(`${prefix}/`);
   if (testInfo.project.name === 'mobile') {
     await page.getByRole('button', { name: 'Toggle Menu' }).click();
@@ -251,8 +252,15 @@ test('governance pages are reachable and cross-linked', async ({ page }, testInf
     .getByRole('link', { name: 'Independent review and recusal' })
     .click();
   await expect(page).toHaveURL(/#independent-review$/);
-  await main.getByRole('link', { name: 'War on Drugs & Restorative Justice', exact: true }).last().click();
+  await main.locator('#restorative-options').getByRole('link', { name: 'Restorative Justice', exact: true }).click();
+  await expect(page).toHaveURL(/\/restorative-justice$/);
+  await main
+    .getByRole('region', { name: 'Related reading' })
+    .getByRole('link', { name: 'War on Drugs', exact: true })
+    .click();
   await expect(page).toHaveURL(/\/war-on-drugs$/);
+  await main.locator('#a-different-response').getByRole('link', { name: 'restorative justice', exact: true }).click();
+  await expect(page).toHaveURL(/\/restorative-justice$/);
 });
 
 // This shipped admin shell requires third-party identity; CI does not authenticate.

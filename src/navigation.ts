@@ -10,7 +10,8 @@ export const headerData = {
       text: 'Our Work',
       links: [
         { text: 'Initiatives', href: getPermalink('/initiatives') },
-        { text: 'War on Drugs & Restorative Justice', href: getPermalink('/war-on-drugs') },
+        { text: 'War on Drugs', href: getPermalink('/war-on-drugs') },
+        { text: 'Restorative Justice', href: getPermalink('/restorative-justice') },
       ],
     },
     {

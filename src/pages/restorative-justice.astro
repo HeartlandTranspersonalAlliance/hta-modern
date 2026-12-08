@@ -1,0 +1,79 @@
+---
+import GovernanceDocument from '~/components/ui/GovernanceDocument.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const conductUrl = getPermalink('/code-of-conduct');
+const sections = [
+  { id: 'what-it-means', title: 'What restorative justice means' },
+  { id: 'consent-and-safety', title: 'Consent and safety' },
+  { id: 'what-repair-can-look-like', title: 'What repair can look like' },
+  { id: 'raising-a-concern', title: 'Raising a concern' },
+];
+---
+
+<GovernanceDocument
+  page="restorative-justice"
+  title="Restorative Justice"
+  category="Public education"
+  description="How people affected by harm can help shape the response, and what taking responsibility can look like."
+  sections={sections}
+>
+  <section id="what-it-means" aria-labelledby="what-it-means-heading">
+    <h2 class="hta-section-title" id="what-it-means-heading">What restorative justice means</h2>
+    <p>
+      Restorative justice asks what happened, who was affected, and what they need now. The people affected have a say
+      in what repair would mean. The people who caused harm acknowledge its impact, take responsibility, and work to
+      prevent it from happening again.
+    </p>
+    <p>
+      Learn more about its values and origins from the <a
+        href="https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/1--concept--values-and-origin-of-restorative-justice.html"
+        >United Nations Office on Drugs and Crime</a
+      >.
+    </p>
+  </section>
+
+  <section id="consent-and-safety" aria-labelledby="consent-and-safety-heading">
+    <h2 class="hta-section-title" id="consent-and-safety-heading">Consent and safety</h2>
+    <p>
+      Participation is voluntary. Each person can decide what to share and whether to meet, accept an apology, or
+      continue. Forgiveness is a personal choice.
+    </p>
+    <p>
+      A trained, neutral facilitator can talk with people separately about what they need and how they want to take
+      part. Some people prefer to communicate through the facilitator or in writing. If someone faces pressure,
+      retaliation, or a power imbalance that keeps them from choosing freely, safety and other ways to address the harm
+      come first.
+    </p>
+  </section>
+
+  <section id="what-repair-can-look-like" aria-labelledby="what-repair-can-look-like-heading">
+    <h2 class="hta-section-title" id="what-repair-can-look-like-heading">What repair can look like</h2>
+    <p>The steps people agree to depend on what happened and what the people affected need.</p>
+    <ul class="space-y-2">
+      <li>Acknowledging what happened and its impact.</li>
+      <li>Making amends in a way that addresses a specific harm.</li>
+      <li>Keeping agreements about contact, boundaries, or future behavior.</li>
+      <li>Changing practices, training, or supervision to prevent further harm.</li>
+    </ul>
+    <p>
+      If an event organizer shares someone’s story without permission, repair could mean taking down the post and
+      changing how the group gets consent before publishing. An agreement can name who will make those changes, when
+      they will do it, and how the group will check that it happened.
+    </p>
+  </section>
+
+  <section id="raising-a-concern" aria-labelledby="raising-a-concern-heading">
+    <h2 class="hta-section-title" id="raising-a-concern-heading">Raising a concern</h2>
+    <p><strong>If someone is in immediate danger, call 911.</strong></p>
+    <p>
+      Serious allegations call for independent review. Safety protections still apply when people choose a restorative
+      option, and anyone can seek outside help.
+    </p>
+    <p>
+      For concerns about an HTA activity, the Ethical Code of Conduct explains <a
+        href={`${conductUrl}#raising-a-concern`}>where to ask about reporting</a
+      > and how <a href={`${conductUrl}#independent-review`}>independent review for serious allegations</a> works.
+    </p>
+  </section>
+</GovernanceDocument>
