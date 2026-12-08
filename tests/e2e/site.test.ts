@@ -112,6 +112,7 @@ for (const path of [
   '/initiatives',
   '/board',
   '/board-app',
+  '/join',
   '/volunteer-app',
   '/contact',
   '/pricing',
@@ -176,14 +177,7 @@ test('board application loads once and survives client navigation', async ({ pag
 });
 
 test('volunteer application links and alternate format', async ({ page }) => {
-  for (const path of ['', '/contact', '/pricing']) {
-    await page.goto(`${prefix}${path || '/'}`);
-    await expect(page.getByRole('main').getByRole('link', { name: 'Apply to Volunteer', exact: true })).toHaveAttribute(
-      'href',
-      `${prefix}/volunteer-app`
-    );
-  }
-
+  await page.goto(`${prefix}/`);
   await page.getByRole('contentinfo').getByRole('link', { name: 'Volunteer Application', exact: true }).click();
   await expect(page).toHaveURL(`${origin}${prefix}/volunteer-app`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Volunteer with HTA');
@@ -197,6 +191,34 @@ test('volunteer application links and alternate format', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Application fixture' })).toBeVisible();
 });
 
+test('Join collects general recruitment links and offers both forms', async ({ page }) => {
+  for (const path of ['/', '/contact', '/pricing']) {
+    await page.goto(`${prefix}${path}`);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Join HTA', exact: true })).toHaveAttribute(
+      'href',
+      `${prefix}/join`
+    );
+  }
+  await expect(
+    page.locator('[data-aw-header-actions]').getByRole('link', { name: 'Join', exact: true, includeHidden: true })
+  ).toHaveAttribute('href', `${prefix}/join`);
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Join', exact: true }).click();
+  await expect(page).toHaveURL(`${origin}${prefix}/join`);
+
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Join Heartland Transpersonal Alliance');
+  await expect(main.getByRole('link', { name: 'Open volunteer form' })).toHaveAttribute('href', volunteerFormUrl);
+  await expect(main.getByRole('link', { name: 'Open board application' })).toHaveAttribute('href', boardFormUrl);
+  await expect(main.getByRole('link', { name: 'Volunteer application help' })).toHaveAttribute(
+    'href',
+    `${prefix}/volunteer-app`
+  );
+  await expect(main.getByRole('link', { name: 'Board application help' })).toHaveAttribute(
+    'href',
+    `${prefix}/board-app`
+  );
+});
+
 for (const viewport of [
   { width: 320, height: 760 },
   { width: 844, height: 390 },
@@ -208,9 +230,9 @@ for (const viewport of [
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    const apply = page.locator('#mobile-navigation').getByRole('link', { name: 'Apply for Board' });
-    await apply.scrollIntoViewIfNeeded();
-    const box = await apply.boundingBox();
+    const join = page.locator('#mobile-navigation').getByRole('link', { name: 'Join', exact: true });
+    await join.scrollIntoViewIfNeeded();
+    const box = await join.boundingBox();
     expect(box && box.y >= 0 && box.y + box.height <= viewport.height + 1).toBeTruthy();
     await page.keyboard.press('Escape');
     await expect(toggle).toBeFocused();
@@ -224,8 +246,8 @@ for (const viewport of [
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('body')).not.toHaveClass(/overflow-hidden/);
     await toggle.click();
-    await apply.click();
-    await expect(page).toHaveURL(/\/board-app$/);
+    await join.click();
+    await expect(page).toHaveURL(/\/join$/);
     await expect(page.getByRole('button', { name: 'Toggle Menu' })).toHaveAttribute('aria-expanded', 'false');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });

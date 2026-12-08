@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/ui/Button.astro';
+import { boardFormUrl } from '~/data/applications';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -8,7 +9,6 @@ const metadata = {
   description:
     'Apply to serve on the Heartland Transpersonal Alliance board and help steward community, education, integration, and harm-reduction programs.',
 };
-const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSc0Pj5z_OkO5SkjWi8jH2iyhtAc7Y6epPmPq6MrngoglqHQqA/viewform';
 const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Board%20Application%20Access';
 ---
 
@@ -30,7 +30,7 @@ const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Board%
       Complete your application in Google Forms. If you need an alternate format, email HTA for help.
     </p>
     <div class="mt-7 flex flex-wrap gap-4">
-      <Button variant="primary" href={formUrl}>Open application in Google Forms</Button>
+      <Button variant="primary" href={boardFormUrl}>Open application in Google Forms</Button>
       <Button href={alternateFormatEmail}>Request an alternate format</Button>
     </div>
     <p class="mt-5 text-sm">
@@ -54,7 +54,7 @@ const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Board%
       <div id="application-embed" class="mt-5"></div>
       <template id="application-template">
         <iframe
-          src={`${formUrl}?embedded=true`}
+          src={`${boardFormUrl}?embedded=true`}
           width="100%"
           height="2000"
           title="HTA Board Application"

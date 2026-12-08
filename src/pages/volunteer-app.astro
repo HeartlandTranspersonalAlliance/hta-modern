@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/ui/Button.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import { volunteerFormUrl } from '~/data/applications';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -9,7 +10,6 @@ const metadata = {
   description:
     'Apply to volunteer with Heartland Transpersonal Alliance and support its programs, events, and outreach.',
 };
-const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScrfHsQ6s7X_rr6mZ0zH2z13iGThn2ASQ5Fl56KGxzLbSpVaw/viewform';
 const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Volunteer%20Application%20Access';
 ---
 
@@ -25,7 +25,7 @@ const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Volunt
       Complete your application in Google Forms. If you need an alternate format, email HTA for help.
     </p>
     <div class="mt-7 flex flex-wrap gap-4">
-      <Button variant="primary" href={formUrl}>Open volunteer application in Google Forms</Button>
+      <Button variant="primary" href={volunteerFormUrl}>Open volunteer application in Google Forms</Button>
       <Button href={alternateFormatEmail}>Request an alternate format</Button>
     </div>
     <p class="mt-5 text-sm">

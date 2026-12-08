@@ -34,7 +34,7 @@ export const headerData = {
       href: getPermalink('/contact'),
     },
   ],
-  actions: [{ variant: 'primary' as const, text: 'Apply for Board', href: getPermalink('/board-app') }],
+  actions: [{ variant: 'primary' as const, text: 'Join', href: getPermalink('/join') }],
 };
 
 export const footerData = {
@@ -61,6 +61,7 @@ export const footerData = {
     {
       title: 'Get Involved',
       links: [
+        { text: 'Join', href: getPermalink('/join') },
         { text: 'Volunteer Application', href: getPermalink('/volunteer-app') },
         { text: 'Board Application', href: getPermalink('/board-app') },
         { text: 'Contact', href: getPermalink('/contact') },
