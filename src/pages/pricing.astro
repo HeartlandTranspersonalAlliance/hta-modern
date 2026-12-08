@@ -28,8 +28,8 @@ const support = [
 <Layout metadata={metadata}>
   <HeroText
     tagline="Support HTA"
-    title="Sustainable nonprofit infrastructure"
-    subtitle="Help strengthen community education, integration, and care through partnership, volunteering, or board service."
+    title="Volunteer, partner, or serve on the board"
+    subtitle="Support community education, integration, and harm reduction in Kansas City."
   />
 
   <section class="relative not-prose">
@@ -52,12 +52,16 @@ const support = [
 
   <CallToAction
     title="Choose a practical next step"
-    subtitle="Contact HTA for partnerships or apply directly for board service."
+    subtitle="Contact HTA about a partnership, apply to volunteer, or apply to serve on the board."
     actions={[
       {
         variant: 'primary',
         text: 'Contact HTA',
         href: getPermalink('/contact'),
+      },
+      {
+        text: 'Apply to Volunteer',
+        href: getPermalink('/volunteer-app'),
       },
       {
         text: 'Apply for Board',

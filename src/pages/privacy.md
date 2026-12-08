@@ -3,25 +3,26 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: May 2, 2026
+_Last updated_: December 8, 2026
 
-Heartland Transpersonal Alliance uses this website to share organizational information, news, board application access,
-and contact pathways.
+Heartland Transpersonal Alliance uses this website to share organizational information, publish news, and provide access
+to volunteer and board applications and contact information.
 
 ## Information We Receive
 
-We may receive information you choose to send to us, such as your name, email address, inquiry topic, message, board
-application responses, or direct email correspondence.
+We may receive information you choose to send to us, such as your contact information, inquiry topic, message,
+volunteer or board application responses, or direct email correspondence.
 
 ## How We Use Information
 
-We use submitted information to respond to inquiries, coordinate nonprofit programs, review board applications, and
-maintain organizational records.
+We use submitted information to respond to inquiries, review volunteer and board applications, coordinate volunteer
+opportunities and nonprofit programs, and maintain organizational records.
 
 ## Third-Party Services
 
-This site may link to or embed third-party services, including Google Forms for board applications, external initiative
-websites, Facebook, GitHub, RSS readers, and email clients. Those services have their own privacy practices.
+This site may link to or embed third-party services, including Google Forms for volunteer and board applications,
+external initiative websites, Facebook, GitHub, RSS readers, and email clients. Those services have their own privacy
+practices.
 
 ## Analytics And Cookies
 

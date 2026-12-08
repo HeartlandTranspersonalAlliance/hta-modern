@@ -5,6 +5,11 @@ import { join, relative } from 'node:path';
 
 const prefix = (process.env.BASE_PATH || '/hta-modern').replace(/\/$/, '');
 const origin = 'http://127.0.0.1:4341';
+const boardFormUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLSc0Pj5z_OkO5SkjWi8jH2iyhtAc7Y6epPmPq6MrngoglqHQqA/viewform';
+const volunteerFormUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLScrfHsQ6s7X_rr6mZ0zH2z13iGThn2ASQ5Fl56KGxzLbSpVaw/viewform';
+
 function htmlRoutes(dir = 'dist'): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = join(dir, entry.name);
@@ -107,6 +112,7 @@ for (const path of [
   '/initiatives',
   '/board',
   '/board-app',
+  '/volunteer-app',
   '/contact',
   '/pricing',
   '/services',
@@ -136,7 +142,7 @@ test('main journey and contact destinations', async ({ page }) => {
   await expect(page).toHaveURL(/\/board-app$/);
   await expect(page.getByRole('link', { name: 'Open application in Google Forms' })).toHaveAttribute(
     'href',
-    /^https:\/\/docs.google.com\/forms\//
+    boardFormUrl
   );
   await page.getByRole('link', { name: 'Contact', exact: true }).last().click();
   await expect(page.getByRole('link', { name: 'Open your email app' })).toHaveAttribute(
@@ -147,17 +153,15 @@ test('main journey and contact destinations', async ({ page }) => {
   await expect(page).toHaveURL(`${origin}${prefix}/`);
 });
 
-test('application loads once and survives client navigation', async ({ page }) => {
+test('board application loads once and survives client navigation', async ({ page }) => {
   await page.goto(`${prefix}/board-app`);
   await expect(page.locator('iframe')).toHaveCount(0);
-  await page.getByText('Application questions and email option', { exact: true }).click();
-  await expect(page.locator('details ol')).toBeVisible();
-  await expect(page.locator('details').getByRole('link', { name: 'info@psychedelickc.org' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Request an alternate format', exact: true })).toHaveAttribute(
     'href',
-    /^mailto:info@psychedelickc.org\?subject=/
+    'mailto:info@psychedelickc.org?subject=HTA%20Board%20Application%20Access'
   );
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('button', { name: 'Load Google Form' }).click();
+  await expect(page.locator('iframe')).toHaveAttribute('src', `${boardFormUrl}?embedded=true`);
   await expect(page.frameLocator('iframe').getByRole('heading', { name: 'Application fixture' })).toBeVisible();
   await page.getByRole('button', { name: 'Google Form loaded' }).click();
   await expect(page.locator('iframe')).toHaveCount(1);
@@ -168,6 +172,28 @@ test('application loads once and survives client navigation', async ({ page }) =
   await expect(page.locator('iframe')).toHaveCount(0);
   await page.getByRole('button', { name: 'Load Google Form' }).click();
   await expect(page.frameLocator('iframe').getByRole('heading', { name: 'Application fixture' })).toBeVisible();
+});
+
+test('volunteer application links and alternate format', async ({ page }) => {
+  for (const path of ['', '/contact', '/pricing']) {
+    await page.goto(`${prefix}${path || '/'}`);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Apply to Volunteer', exact: true })).toHaveAttribute(
+      'href',
+      `${prefix}/volunteer-app`
+    );
+  }
+
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Volunteer Application', exact: true }).click();
+  await expect(page).toHaveURL(`${origin}${prefix}/volunteer-app`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Volunteer with HTA');
+  await expect(page.getByRole('link', { name: 'Request an alternate format', exact: true })).toHaveAttribute(
+    'href',
+    'mailto:info@psychedelickc.org?subject=HTA%20Volunteer%20Application%20Access'
+  );
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Open volunteer application in Google Forms', exact: true }).click();
+  await expect(page).toHaveURL(volunteerFormUrl);
+  await expect(page.getByRole('heading', { name: 'Application fixture' })).toBeVisible();
 });
 
 for (const viewport of [
