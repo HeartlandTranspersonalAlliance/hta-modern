@@ -6,8 +6,8 @@ const sections = [
   { id: 'standards', title: 'Ethical standards' },
   { id: 'support-and-boundaries', title: 'Peer support and boundaries' },
   { id: 'raising-a-concern', title: 'Raising a concern' },
-  { id: 'restorative-options', title: 'Voluntary restorative options' },
   { id: 'independent-review', title: 'Independent review and recusal' },
+  { id: 'restorative-options', title: 'Voluntary restorative options' },
 ];
 ---
 
@@ -15,93 +15,107 @@ const sections = [
   page="code-of-conduct"
   title="Ethical Code of Conduct"
   category="Governance"
-  description="A public overview of ethical expectations, voluntary restorative options, and safeguards for an impartial response to serious concerns."
+  description="Standards for HTA spaces, steps for raising a concern, and safeguards for reviewing reports of harm."
   sections={sections}
 >
   <section id="standards" aria-labelledby="standards-heading">
     <h2 class="hta-section-title" id="standards-heading">Ethical standards</h2>
     <p>
-      This guide draws on HTA’s current working code for affiliated roles, including volunteers, presenters,
-      facilitators, vendors, contractors, committee members, and partner representatives in events, support spaces, and
-      related online activities. It summarizes the working text; it is not a record of formal adoption. The <a
-        href="https://psychedelickc.org/coc/">Psychedelic Society of Kansas City publishes its own Code of Conduct</a
+      These standards apply to people working with HTA at events, in support spaces, and in related online activities.
+      That includes volunteers, presenters, facilitators, vendors, contractors, committee members, and partner
+      representatives. See the <a href="https://psychedelickc.org/coc/"
+        >Psychedelic Society of Kansas City Code of Conduct</a
       >
-      for that program.
+      for that program’s standards.
     </p>
-    <p>
-      Treat people with dignity. Respect their autonomy, culture, and access needs. Be honest about what you know,
-      acknowledge uncertainty, and use evidence when offering information. Do not exploit cultural, spiritual, clinical,
-      or organizational authority. Disclose conflicts and do not use HTA spaces to pressure people into purchases,
-      donations, or private services.
-    </p>
+    <ul class="space-y-2">
+      <li>Treat people with dignity and respect their choices, cultures, and access needs.</li>
+      <li>Be honest about what you know, say when you are unsure, and use evidence when offering information.</li>
+      <li>Never exploit cultural, spiritual, clinical, or organizational authority.</li>
+      <li>
+        Disclose conflicts of interest. Do not use HTA spaces to pressure people into purchases, donations, or private
+        services.
+      </li>
+    </ul>
   </section>
 
   <section id="support-and-boundaries" aria-labelledby="support-and-boundaries-heading">
     <h2 class="hta-section-title" id="support-and-boundaries-heading">Peer support and boundaries</h2>
-    <ul>
+    <ul class="mt-4 space-y-3">
       <li>
-        Peer support can include listening, grounding, de-escalation, and helping someone find appropriate care. It is
-        not diagnosis, treatment, or a chance to solicit clients. Escalate urgent or out-of-scope needs to a lead,
-        medical staff, or emergency services as appropriate.
+        <strong>Stay within the peer support role.</strong> Listen, help people ground or de-escalate, and help them find
+        appropriate care. Do not diagnose, treat, or solicit clients. Bring urgent needs or needs outside your role to a
+        lead, medical staff, or emergency services as appropriate.
       </li>
       <li>
-        Ask before touching or recording anyone. Honor refusals, consider whether the person is in a position to
-        consent, and never pressure them to share personal details. Do not pursue sexual or romantic contact with
-        someone you are supporting.
+        <strong>Respect consent and personal boundaries.</strong> Ask before touching or recording anyone, consider whether
+        they can freely consent, and honor refusals. Never pressure someone to share personal details. Do not pursue sexual
+        or romantic contact with someone you are supporting.
       </li>
       <li>
-        Do not supply, administer, or facilitate access to controlled substances, recruit people for underground
-        services, or work while impaired. Keep personal information private and disclose only what is necessary for
-        safety or legal obligations.
+        <strong>Follow substance and impairment rules.</strong> Do not supply, administer, or facilitate access to controlled
+        substances, recruit people for underground services, or work while impaired.
+      </li>
+      <li>
+        <strong>Protect people’s privacy.</strong> Keep personal information private. Share only what safety or legal obligations
+        require.
       </li>
     </ul>
   </section>
 
   <section id="raising-a-concern" aria-labelledby="raising-a-concern-heading">
     <h2 class="hta-section-title" id="raising-a-concern-heading">Raising a concern</h2>
+    <p><strong>If someone is in immediate danger, call 911.</strong></p>
     <p>
-      Use the <a href={getPermalink('/contact')}>general contact page</a> to ask where to raise a concern. It is not a secure
-      case intake channel. Do not send sensitive allegations or another person’s private information there. If there is immediate
-      danger, call 911.
+      For conduct concerns, use HTA’s <a href={getPermalink('/contact')}>general contact page</a> only to ask where to report.
+      Keep sensitive allegations and other people’s private information out of that message.
     </p>
     <p>
-      Concerns should be taken seriously, with attention to immediate safety and retaliation. No one should face
-      retaliation for reporting in good faith or participating in a review. Share information only as needed for a fair
-      and safe response; absolute confidentiality is not promised.
-    </p>
-  </section>
-
-  <section id="restorative-options" aria-labelledby="restorative-options-heading">
-    <h2 class="hta-section-title" id="restorative-options-heading">Voluntary restorative options</h2>
-    <p>
-      A restorative approach can help people name the harm and agree on what repair would look like, when it is safe and
-      they freely choose to take part. No one is required to meet with another person or accept mediation. See
-      <a href={getPermalink('/war-on-drugs')}>War on Drugs &amp; Restorative Justice</a> for the principles behind this approach.
+      Anyone handling a report should take it seriously and pay attention to immediate safety and possible retaliation.
+      HTA prohibits retaliation against anyone who reports in good faith or takes part in a review. Share information
+      only as needed for a fair and safe response. Those needs can limit what remains confidential.
     </p>
   </section>
 
   <section id="independent-review" aria-labelledby="independent-review-heading">
     <h2 class="hta-section-title" id="independent-review-heading">Independent review and recusal</h2>
     <p>
-      Serious allegations should not be decided by friends, close colleagues, or people with a stake in the outcome. An
-      impartial review requires independence from people involved in the matter and from pressure to reach a particular
-      result. It is separate from voluntary restorative work.
+      A fair review of a serious allegation requires reviewers who are independent of the people involved and free from
+      pressure to reach a particular result. Friends, close colleagues, and anyone with a stake in the outcome should
+      stay out of the decision.
+    </p>
+    <ol class="space-y-3">
+      <li>
+        <strong>Step aside if you have a personal connection.</strong> Board members and volunteers with a personal connection
+        to anyone involved must step aside from choosing reviewers, reviewing evidence, deliberating, and deciding the case.
+      </li>
+      <li>
+        <strong>Select the reviewer pool.</strong> Board members who have not stepped aside choose a pool of eligible reviewers.
+        A committee for the case forms independently from that pool.
+      </li>
+      <li>Give people a chance to respond when it is safe to do so.</li>
+    </ol>
+    <p>
+      Some cases need interim protections before the review reaches a finding. Responses may include coaching, training,
+      restrictions, removal, or referral when required.
     </p>
     <p>
-      For serious allegations, the non-recused board members choose a pool of eligible reviewers. A case-specific
-      committee forms independently from that pool. Any board member or volunteer with a personal connection to anyone
-      involved must step aside. That means taking no part in choosing reviewers, reviewing evidence, deliberating, or
-      making a decision on the case.
+      See the <a href={getPermalink('/bylaws')}>HTA bylaws</a> for how the board governs the organization.
+    </p>
+  </section>
+
+  <section id="restorative-options" aria-labelledby="restorative-options-heading">
+    <h2 class="hta-section-title" id="restorative-options-heading">Voluntary restorative options</h2>
+    <p>
+      When it is safe and people freely choose to take part, a restorative approach can help them name the harm and
+      agree on how to repair it. Anyone can decline mediation or a meeting with another person.
     </p>
     <p>
-      A fair review gives people an opportunity to respond where safe. Depending on what is needed, responses can range
-      from coaching or training to restrictions, removal, or referral when required. Interim protections can be
-      necessary before findings are made. Restorative options do not replace these protections or anyone’s ability to
-      seek emergency or outside help.
-    </p>
-    <p>
-      The <a href={getPermalink('/bylaws')}>bylaws overview</a> explains the distinction between organizational governance
-      and expectations for conduct.
+      Restorative work takes place separately from independent review. Safety protections still apply, and anyone can
+      seek emergency or outside help. See <a href={getPermalink('/war-on-drugs')}
+        >War on Drugs &amp; Restorative Justice</a
+      >
+      for the principles behind this approach.
     </p>
   </section>
 </GovernanceDocument>
