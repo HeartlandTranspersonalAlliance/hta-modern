@@ -60,6 +60,7 @@ export const footerData = {
     {
       title: 'Get Involved',
       links: [
+        { text: 'Volunteer Application', href: getPermalink('/volunteer-app') },
         { text: 'Board Application', href: getPermalink('/board-app') },
         { text: 'Contact', href: getPermalink('/contact') },
         {
