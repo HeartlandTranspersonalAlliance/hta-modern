@@ -46,11 +46,8 @@
           closeMobileNav();
           if (wasOpen) toggle.focus();
 
-          const openDropdown = document.querySelector('#header .dropdown button[aria-expanded="true"]');
-          if (openDropdown) {
-            openDropdown.focus();
-            openDropdown.setAttribute('aria-expanded', 'false');
-          }
+          if (openDropdown?.parentElement.contains(document.activeElement)) openDropdown.focus();
+          closeDropdown();
         }
       });
 
@@ -67,22 +64,36 @@
         elem.querySelector('summary')?.setAttribute('aria-expanded', String(elem.open));
       });
 
-      attachEvent('#header .dropdown', 'mouseenter', function (_, elem) {
-        elem.querySelector('button[aria-haspopup]')?.setAttribute('aria-expanded', 'true');
+      // A mouse hover previews a menu. Click, Enter and Space toggle it explicitly.
+      let openDropdown;
+      let previewing = false;
+      function closeDropdown() {
+        openDropdown?.setAttribute('aria-expanded', 'false');
+        openDropdown = null;
+        previewing = false;
+      }
+      function showDropdown(button, preview = false) {
+        closeDropdown();
+        openDropdown = button;
+        previewing = preview;
+        button.setAttribute('aria-expanded', 'true');
+      }
+      attachEvent('#header .dropdown', 'pointerenter', function (event, elem) {
+        if (event.pointerType !== 'mouse' || openDropdown?.parentElement.contains(document.activeElement)) return;
+        showDropdown(elem.querySelector('button'), true);
       });
-      attachEvent('#header .dropdown', 'mouseleave', function (_, elem) {
-        if (!elem.contains(document.activeElement)) {
-          elem.querySelector('button[aria-haspopup]')?.setAttribute('aria-expanded', 'false');
-        }
+      attachEvent('#header .dropdown', 'pointerleave', function (_, elem) {
+        if (previewing && elem.contains(openDropdown) && !elem.contains(document.activeElement)) closeDropdown();
       });
-      attachEvent('#header .dropdown', 'focusin', function (_, elem) {
-        elem.querySelector('button[aria-haspopup]')?.setAttribute('aria-expanded', 'true');
+      attachEvent('#header .dropdown button', 'click', function (_, button) {
+        if (openDropdown === button && !previewing) closeDropdown();
+        else showDropdown(button);
       });
-      attachEvent('#header .dropdown', 'focusout', function (event, elem) {
-        if (!elem.contains(event.relatedTarget)) {
-          elem.querySelector('button[aria-haspopup]')?.setAttribute('aria-expanded', 'false');
-        }
-      });
+      function dismissOutside(event) {
+        if (!openDropdown?.parentElement.contains(event.target)) closeDropdown();
+      }
+      attachEvent([document], 'focusin', dismissOutside);
+      attachEvent([document], 'pointerdown', dismissOutside);
 
       attachEvent('[data-aw-social-share]', 'click', function (_, elem) {
         const network = elem.getAttribute('data-aw-social-share');
@@ -117,16 +128,15 @@
         newlink.click();
       });
 
-      const screenSize = window.matchMedia('(max-width: 1023px)');
-      screenSize.addEventListener(
-        'change',
-        function () {
-          if (!screenSize.matches) {
-            closeMobileNav();
-          }
-        },
-        { signal: window.__htaInteractionController.signal }
-      );
+      const menuToggle = document.querySelector('[data-aw-toggle-menu]');
+      if (menuToggle) {
+        const observer = new ResizeObserver(() => {
+          if (menuToggle.getClientRects().length) closeDropdown();
+          else closeMobileNav();
+        });
+        observer.observe(menuToggle);
+        window.__htaInteractionController.signal.addEventListener('abort', () => observer.disconnect());
+      }
 
       function applyHeaderStylesOnScroll() {
         const header = document.querySelector('#header[data-aw-sticky-header]');

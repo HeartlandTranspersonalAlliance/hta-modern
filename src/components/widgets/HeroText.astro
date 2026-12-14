@@ -22,23 +22,23 @@ const {
 ---
 
 <section class="institutional-band relative not-prose">
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 lg:py-20">
+  <div class="relative text-center max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 lg:py-20">
     {tagline && <p class="section-kicker" set:html={tagline} />}
 
     {
       title && (
         <h1
-          class="mt-5 max-w-4xl text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.04] font-heading hta-strong"
+          class="mx-auto mt-5 max-w-4xl text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.04] font-heading hta-strong"
           set:html={title}
         />
       )
     }
 
-    {subtitle && <p class="mt-5 max-w-3xl text-lg md:text-xl text-muted leading-relaxed" set:html={subtitle} />}
+    {subtitle && <p class="mx-auto mt-5 max-w-3xl text-lg md:text-xl text-muted leading-relaxed" set:html={subtitle} />}
 
     {
       (callToAction || callToAction2) && (
-        <div class="mt-7 max-w-xl flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <div class="mx-auto mt-7 max-w-xl flex justify-center flex-col sm:flex-row gap-3 sm:gap-4">
           {callToAction && (
             <div class="flex w-full sm:w-auto">
               {typeof callToAction === 'string' ? (

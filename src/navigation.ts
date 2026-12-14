@@ -1,38 +1,26 @@
+import { programs } from './data/programs';
 import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
+
+const programLinks = [
+  { text: 'Program Directory', href: getPermalink('/initiatives') },
+  { text: 'Find a Service', href: getPermalink('/services') },
+];
+const educationLinks = [
+  { text: 'War on Drugs', href: getPermalink('/war-on-drugs') },
+  { text: 'Restorative Justice', href: getPermalink('/restorative-justice') },
+];
+const policies = [
+  { text: 'Bylaws', href: getPermalink('/bylaws') },
+  { text: 'Ethical Code of Conduct', href: getPermalink('/code-of-conduct') },
+];
 
 export const headerData = {
   links: [
-    {
-      text: 'About',
-      href: getPermalink('/about'),
-    },
-    {
-      text: 'Our Work',
-      links: [
-        { text: 'Initiatives', href: getPermalink('/initiatives') },
-        { text: 'War on Drugs', href: getPermalink('/war-on-drugs') },
-        { text: 'Restorative Justice', href: getPermalink('/restorative-justice') },
-      ],
-    },
-    {
-      text: 'Board',
-      href: getPermalink('/board'),
-    },
-    {
-      text: 'Governance',
-      links: [
-        { text: 'Bylaws', href: getPermalink('/bylaws') },
-        { text: 'Ethical Code of Conduct', href: getPermalink('/code-of-conduct') },
-      ],
-    },
-    {
-      text: 'News',
-      href: getBlogPermalink(),
-    },
-    {
-      text: 'Contact',
-      href: getPermalink('/contact'),
-    },
+    { text: 'About HTA', href: getPermalink('/about') },
+    { text: 'Programs', links: programLinks },
+    { text: 'Education', links: educationLinks },
+    { text: 'Governance', links: [{ text: 'Board of Directors', href: getPermalink('/board') }, ...policies] },
+    { text: 'Contact', href: getPermalink('/contact') },
   ],
   actions: [{ variant: 'primary' as const, text: 'Join', href: getPermalink('/join') }],
 };
@@ -45,38 +33,28 @@ export const footerData = {
         { text: 'About HTA', href: getPermalink('/about') },
         { text: 'Board of Directors', href: getPermalink('/board') },
         { text: 'News', href: getBlogPermalink() },
-        { text: 'Support HTA', href: getPermalink('/pricing') },
+        { text: 'Contact', href: getPermalink('/contact') },
       ],
     },
     {
       title: 'Programs',
-      links: [
-        { text: 'Our Work', href: getPermalink('/initiatives') },
-        { text: 'Services', href: getPermalink('/services') },
-        { text: 'KCPIC', href: 'https://kc-psychedelic.com' },
-        { text: 'PSKC', href: 'https://psychedelickc.org' },
-        { text: 'Safe Journey Sanctum', href: 'https://safejourneysanctum.org' },
-      ],
+      links: [...programLinks, ...programs.map(({ name, href }) => ({ text: name, href }))],
     },
+    { title: 'Education', links: educationLinks },
     {
       title: 'Get Involved',
       links: [
+        { text: 'Ways to Help', href: getPermalink('/pricing') },
         { text: 'Join', href: getPermalink('/join') },
         { text: 'Volunteer Application', href: getPermalink('/volunteer-app') },
         { text: 'Board Application', href: getPermalink('/board-app') },
-        { text: 'Contact', href: getPermalink('/contact') },
-        {
-          text: 'Facebook',
-          href: 'https://www.facebook.com/profile.php?id=61569597747801',
-        },
       ],
     },
   ],
   secondaryLinks: [
     { text: 'Privacy', href: getPermalink('/privacy') },
     { text: 'Terms', href: getPermalink('/terms') },
-    { text: 'Bylaws', href: getPermalink('/bylaws') },
-    { text: 'Ethical Code of Conduct', href: getPermalink('/code-of-conduct') },
+    ...policies,
   ],
   socialLinks: [
     {
@@ -87,7 +65,7 @@ export const footerData = {
     {
       ariaLabel: 'GitHub',
       icon: 'tabler:brand-github',
-      href: 'https://github.com/psychedelicsocietyofkansascity/hta-site',
+      href: 'https://github.com/HeartlandTranspersonalAlliance',
     },
     {
       ariaLabel: 'RSS',
@@ -95,6 +73,5 @@ export const footerData = {
       href: getAsset('/rss.xml'),
     },
   ],
-  footNote:
-    'Heartland Transpersonal Alliance is a registered 501(c)(3) incorporated nonprofit in the State of Missouri.',
+  footNote: 'Heartland Transpersonal Alliance is a registered 501(c)(3) nonprofit incorporated in Missouri.',
 };

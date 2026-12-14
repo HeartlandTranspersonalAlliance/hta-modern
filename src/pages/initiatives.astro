@@ -2,148 +2,50 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import ProgramCard from '~/components/ui/ProgramCard.astro';
-import { Icon } from 'astro-icon/components';
+import { programs } from '~/data/programs';
+import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Initiatives',
+  title: 'Program Directory',
   description:
-    'HTA initiatives create a connected support ecosystem across education, events, and integration pathways.',
+    'Explore Kansas City peer integration circles, public education and event support through HTA’s community programs.',
 };
-
-const initiatives = [
-  {
-    name: 'Kansas City Psychedelic Integration Circle',
-    summary:
-      'A confidential community focused on processing experiences outside the ordinary within a supportive, non-judgmental peer environment.',
-    href: 'https://kc-psychedelic.com',
-    cta: 'Visit KCPIC',
-    icon: 'tabler:circles-relation',
-    accent: 'accent-integration',
-    label: 'Integration',
-  },
-  {
-    name: 'Psychedelic Society of Kansas City',
-    summary:
-      'A community hub with in-person events exploring the intersection of psychedelics in art, culture, and medicine.',
-    href: 'https://psychedelickc.org',
-    cta: 'Visit PSKC',
-    icon: 'tabler:school',
-    accent: 'accent-education',
-    label: 'Education',
-  },
-  {
-    name: 'Safe Journey Sanctum',
-    summary:
-      'Compassionate, evidence-based peer support and overdose prevention at festivals and live events, including harm-reduction and Narcan training.',
-    href: 'https://safejourneysanctum.org',
-    cta: 'Visit SJS',
-    icon: 'tabler:shield-heart',
-    accent: 'accent-harm-reduction',
-    label: 'Event support',
-  },
-];
-
-const infrastructure = [
-  {
-    title: 'Education',
-    description: 'Public events and literacy-building sessions give people a practical entry point.',
-    icon: 'tabler:school',
-    accent: 'accent-education',
-  },
-  {
-    title: 'Integration',
-    description: 'Peer circles help people process and make meaning after intense experiences.',
-    icon: 'tabler:circles-relation',
-    accent: 'accent-integration',
-  },
-  {
-    title: 'Community',
-    description: 'Local relationships keep referrals, partnerships, and stewardship grounded in KC.',
-    icon: 'tabler:users-group',
-    accent: 'accent-community',
-  },
-  {
-    title: 'Field Care',
-    description: 'Event support and overdose-prevention training make safety concrete in public settings.',
-    icon: 'tabler:shield-heart',
-    accent: 'accent-harm-reduction',
-  },
-];
 ---
 
 <Layout metadata={metadata}>
   <HeroText
-    tagline="Initiatives"
-    title="Our work across the region"
-    subtitle="HTA initiatives create a connected support ecosystem across education, events, and integration pathways."
+    tagline="Program directory"
+    title="Our work in Kansas City"
+    subtitle="Heartland Transpersonal Alliance supports these local programs. Visit each program’s website for events and ways to take part."
   />
 
-  <section class="relative not-prose">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
-      <div class="mb-8 mx-auto grid max-w-3xl gap-6 text-center">
-        <div>
-          <p class="section-kicker text-center">Program Pathways</p>
-          <h2 class="text-center mt-5 hta-section-title">Distinct programs, shared standards.</h2>
-        </div>
-        <p class="max-w-3xl text-lg leading-relaxed text-muted">
-          Each initiative serves a distinct need while staying connected through HTA's nonprofit mission, governance,
-          and practical safety orientation.
-        </p>
-      </div>
-
-      <div class="mb-6 flex flex-wrap items-center justify-center gap-2">
-        <span class="mr-1 text-sm font-bold uppercase tracking-[0.065em] text-muted">Program categories</span>
-        {initiatives.map((initiative) => <span class={`hta-badge ${initiative.accent}`}>{initiative.label}</span>)}
-      </div>
-
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          initiatives.map((initiative) => (
-            <ProgramCard
-              accent={initiative.accent}
-              icon={initiative.icon}
-              label={initiative.label}
-              title={initiative.name}
-              description={initiative.summary}
-              href={initiative.href}
-              cta={initiative.cta}
-              class="min-h-[23rem]"
-              descriptionClass="mb-0"
-            />
-          ))
-        }
-      </div>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 not-prose" aria-label="Programs">
+    <div class="grid gap-5 lg:grid-cols-3">
+      {
+        programs.map((program) => (
+          <ProgramCard
+            id={program.id}
+            headingLevel="h2"
+            accent={program.accent}
+            icon={program.icon}
+            label={program.service}
+            title={program.name}
+            description={program.description}
+            href={program.href}
+            cta={`Visit ${program.shortName}`}
+          />
+        ))
+      }
     </div>
   </section>
 
-  <section class="resource-stripe relative not-prose">
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 md:py-16 lg:grid-cols-[0.9fr_1.1fr]">
-      <div class="paper-panel p-6 md:p-8 lg:p-10">
-        <p class="section-kicker text-center">Shared Infrastructure</p>
-        <h2 class="text-center mt-5 hta-section-title">Education, integration, and field support stay connected.</h2>
-        <p class="mt-5 text-lg leading-relaxed text-muted">
-          HTA keeps these access points aligned so partners and community members can move from curiosity to support to
-          safer action without starting over each time.
-        </p>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        {
-          infrastructure.map((item) => (
-            <article class={`editorial-card resource-card ${item.accent} flex h-full flex-col p-5 md:p-6`}>
-              <div class="flex items-center justify-center gap-4">
-                <span class="hta-icon-badge">
-                  <Icon name={item.icon} />
-                </span>
-              </div>
-              <h3 class="text-center hta-strong mt-5 font-heading text-2xl font-semibold leading-tight">
-                {item.title}
-              </h3>
-              <p class="hta-muted mt-3 text-base leading-relaxed">{item.description}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
+  <section class="resource-stripe px-4 py-12 text-center">
+    <h2 class="hta-section-title">Looking for a place to start?</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed">
+      <a class="text-primary underline underline-offset-4" href={getPermalink('/contact')}>Contact HTA</a>
+      if you have a question about a program, or
+      <a class="text-primary underline underline-offset-4" href={getPermalink('/join')}>apply to volunteer</a>
+      with one or more of our teams.
+    </p>
   </section>
 </Layout>
