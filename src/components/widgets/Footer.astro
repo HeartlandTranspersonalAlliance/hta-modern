@@ -26,11 +26,11 @@ export interface Props {
 const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme = 'light' } = Astro.props;
 ---
 
-<footer class:list={[{ dark: theme === 'dark' }, 'relative mt-16 md:mt-20 pb-8 md:pb-12 not-prose']}>
+<footer class:list={[{ dark: theme === 'dark' }, 'relative mt-8 md:mt-10 pb-8 md:pb-12 not-prose']}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="footer-shell px-5 sm:px-7 py-7 md:py-8">
-      <div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-6 lg:grid-cols-12">
-        <div class="col-span-2 md:col-span-6 lg:col-span-5">
+    <div class="footer-shell text-center [container-type:inline-size] px-2 sm:px-7 py-7 md:py-8">
+      <div class="footer-links grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-8 lg:grid-cols-4">
+        <div class="col-span-2 lg:col-span-4">
           <a
             class="hta-logo-plate hta-focus-ring inline-flex rounded-md py-2"
             aria-label="Heartland Transpersonal Alliance"
@@ -38,22 +38,15 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
           >
             <Logo />
           </a>
-          <p class="mt-5 text-sm leading-7 text-[var(--hta-footer-muted)]">
-            Heartland Transpersonal Alliance is building safe, practical pathways for community, education, and
-            integration.
-          </p>
           {
             secondaryLinks.length > 0 && (
-              <div class="mt-4 flex flex-wrap gap-1 text-sm text-[var(--hta-footer-muted)]">
-                {secondaryLinks.map(({ text, href }, index) => (
-                  <>
-                    {index !== 0 ? ' · ' : ''}
-                    <a
-                      class="hta-focus-ring inline-flex min-h-6 items-center rounded-sm transition hover:text-[var(--hta-link-hover)] hover:underline"
-                      href={href}
-                      set:html={text}
-                    />
-                  </>
+              <div class="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-[var(--hta-footer-muted)]">
+                {secondaryLinks.map(({ text, href }) => (
+                  <a
+                    class="hta-focus-ring inline-flex min-h-6 items-center rounded-sm transition hover:text-[var(--hta-link-hover)] hover:underline"
+                    href={href}
+                    set:html={text}
+                  />
                 ))}
               </div>
             )
@@ -62,7 +55,7 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
 
         {
           links.map(({ title, links: groupLinks }) => (
-            <div class="col-span-1 md:col-span-2 lg:col-span-2">
+            <div class="col-span-1">
               <div class="mb-3 font-heading text-[0.78rem] font-bold uppercase tracking-[0.065em] text-[var(--hta-footer-text)]">
                 {title}
               </div>
@@ -71,7 +64,7 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
                   {groupLinks.map(({ text, href, ariaLabel }) => (
                     <li>
                       <a
-                        class="hta-focus-ring inline-flex min-h-6 items-center rounded-sm text-[var(--hta-footer-muted)] transition hover:text-[var(--hta-link-hover)]"
+                        class="hta-focus-ring inline-flex min-h-6 items-center rounded-sm text-[var(--hta-footer-muted)] transition hover:text-[var(--hta-link-hover)] hover:underline"
                         href={href}
                         aria-label={ariaLabel}
                       >
@@ -85,14 +78,14 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
           ))
         }
 
-        <div class="col-span-2 md:col-span-6 lg:col-span-1 lg:flex lg:justify-end">
+        <div class="col-span-2 lg:col-span-4">
           {
             socialLinks?.length ? (
-              <ul class="flex gap-2.5 lg:flex-col lg:items-end">
+              <ul class="flex flex-wrap justify-center gap-2.5">
                 {socialLinks.map(({ ariaLabel, href, text, icon }) => (
                   <li>
                     <a
-                      class="hta-focus-ring inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--hta-footer-border)] text-sm text-[var(--hta-footer-muted)] transition-colors duration-200 hover:border-[var(--hta-icon-border)] hover:bg-[var(--hta-icon-bg)] hover:text-[var(--hta-link-hover)]"
+                      class="hta-focus-ring inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--hta-footer-border)] text-sm text-[var(--hta-footer-muted)] transition-colors duration-200 hover:border-[var(--hta-icon-border)] hover:bg-[var(--hta-icon-bg)] hover:text-[var(--hta-link-hover)] hover:underline"
                       aria-label={ariaLabel}
                       href={href}
                     >
@@ -117,3 +110,17 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
     </div>
   </div>
 </footer>
+
+<style>
+  @container (max-width: 17rem) {
+    .footer-links {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .footer-links > div {
+      grid-column: auto;
+    }
+    .footer-links :global(.hta-brand) {
+      flex-direction: column;
+    }
+  }
+</style>

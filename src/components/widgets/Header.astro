@@ -49,7 +49,7 @@ const navPlacementClass =
 <header
   class:list={[
     { sticky: isSticky, relative: !isSticky, dark: isDark },
-    'top-0 z-50 flex-none mx-auto w-full transition-[opacity] ease-out',
+    'hta-header top-0 z-50 flex-none mx-auto w-full transition-[opacity] ease-out',
   ]}
   {...isSticky ? { 'data-aw-sticky-header': true } : {}}
   {...id ? { id } : {}}
@@ -66,7 +66,7 @@ const navPlacementClass =
         </a>
 
         <nav
-          class:list={['hidden lg:flex items-center gap-1.5 lg:gap-2', navPlacementClass]}
+          class:list={['hta-desktop-nav hidden items-center gap-1.5 lg:gap-2', navPlacementClass]}
           aria-label="Main navigation"
         >
           {
@@ -77,7 +77,6 @@ const navPlacementClass =
                     <button
                       type="button"
                       class="hta-nav-link hta-focus-ring inline-flex items-center gap-1 whitespace-nowrap"
-                      aria-haspopup="true"
                       aria-expanded="false"
                       aria-controls={`${id}-menu-${linkIndex}`}
                       data-active={links.some(({ href: href2 }) => href2 === currentPath) ? 'true' : undefined}
@@ -87,7 +86,7 @@ const navPlacementClass =
                     </button>
                     <ul
                       id={`${id}-menu-${linkIndex}`}
-                      class="dropdown-menu hta-nav-shell hidden absolute top-[calc(100%+0.4rem)] left-0 rounded-lg border min-w-[210px] shadow-2xl p-1.5 z-20"
+                      class="dropdown-menu hta-nav-shell hidden absolute top-full left-1/2 -translate-x-1/2 text-center rounded-lg border min-w-[210px] shadow-2xl p-1.5 z-20"
                     >
                       {links.map(({ text: text2, href: href2 }) => (
                         <li>
@@ -122,7 +121,7 @@ const navPlacementClass =
           }
         </nav>
 
-        <div class="hidden lg:flex items-center gap-1.5" data-aw-header-actions>
+        <div class="hta-desktop-nav hidden items-center gap-1.5" data-aw-header-actions>
           {
             showRssFeed && (
               <a class="hta-icon-button hta-focus-ring" aria-label="RSS Feed" href={getAsset('/rss.xml')}>
@@ -143,17 +142,13 @@ const navPlacementClass =
           }
         </div>
 
-        <div class="flex items-center lg:hidden">
+        <div class="hta-mobile-toggle flex items-center">
           <ToggleMenu class="hta-icon-button hta-focus-ring border-[var(--hta-icon-border)] bg-[var(--hta-icon-bg)]" />
         </div>
       </div>
 
-      <div
-        id="mobile-navigation"
-        class="hidden lg:hidden border-t border-[var(--hta-border)] mt-3 pt-3"
-        data-aw-mobile-nav
-      >
-        <nav aria-label="Mobile navigation">
+      <div id="mobile-navigation" class="hidden border-t border-[var(--hta-border)] mt-3 pt-3" data-aw-mobile-nav>
+        <nav aria-label="Mobile navigation" class="text-center">
           <ul class="flex flex-col gap-1.5">
             {
               links.map(({ text, href, links }, linkIndex) => (
@@ -176,13 +171,17 @@ const navPlacementClass =
                       data-aw-disclosure
                     >
                       <summary
-                        class="hta-nav-link hta-focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md px-3.5 py-3 text-base"
+                        class="hta-nav-link hta-focus-ring relative flex min-h-11 cursor-pointer list-none items-center justify-center rounded-md px-3.5 py-3 text-base"
                         role="button"
                         aria-expanded="false"
+                        data-active={links.some(({ href: href2 }) => href2 === currentPath) ? 'true' : undefined}
                         aria-controls={`${id}-mobile-menu-${linkIndex}`}
                       >
                         <span>{text}</span>
-                        <Icon name="tabler:chevron-down" class="w-4 h-4 transition group-open:rotate-180" />
+                        <Icon
+                          name="tabler:chevron-down"
+                          class="absolute right-3 w-4 h-4 transition group-open:rotate-180"
+                        />
                       </summary>
                       <ul id={`${id}-mobile-menu-${linkIndex}`} class="pb-2 px-2">
                         {links.map(({ text: text2, href: href2 }) => (
@@ -208,16 +207,14 @@ const navPlacementClass =
           </ul>
         </nav>
 
-        <div class="mt-3 pt-3 border-t border-[var(--hta-border)] flex items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5">
-            {
-              showRssFeed && (
-                <a class="hta-icon-button hta-focus-ring" aria-label="RSS Feed" href={getAsset('/rss.xml')}>
-                  <Icon name="tabler:rss" class="h-5 w-5" />
-                </a>
-              )
-            }
-          </div>
+        <div class="mt-3 pt-3 border-t border-[var(--hta-border)] flex items-center justify-center gap-3">
+          {
+            showRssFeed && (
+              <a class="hta-icon-button hta-focus-ring" aria-label="RSS Feed" href={getAsset('/rss.xml')}>
+                <Icon name="tabler:rss" class="h-5 w-5" />
+              </a>
+            )
+          }
           {
             actions?.length ? (
               <span class="flex flex-wrap gap-2 justify-end">

@@ -262,7 +262,7 @@ test('governance and public education pages are reachable and cross-linked', asy
     await nav.getByRole('link', { name: 'Bylaws', exact: true }).click();
   } else {
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
-    await nav.getByRole('button', { name: 'Governance' }).focus();
+    await nav.getByRole('button', { name: 'Governance' }).press('Enter');
     await nav.getByRole('link', { name: 'Bylaws', exact: true }).click();
   }
   await expect(page).toHaveURL(/\/bylaws$/);
@@ -346,4 +346,67 @@ test('dark reading surfaces and primary actions keep contrast', async ({ page, i
   expect(governance.background).toBeLessThan(0.12);
   expect(governance.contrast).toBeGreaterThanOrEqual(4.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('program menu leads from a service to the matching initiative', async ({ page, isMobile }) => {
+  await page.goto(`${prefix}/`);
+  const nav = page.getByRole('navigation', { name: isMobile ? 'Mobile navigation' : 'Main navigation' });
+  if (isMobile) await page.getByRole('button', { name: 'Toggle Menu' }).click();
+  await nav.getByRole('button', { name: 'Programs' }).click();
+  await nav.getByRole('link', { name: 'Find a Service' }).click();
+  await expect(page).toHaveURL(`${origin}${prefix}/services`);
+  if (isMobile) await page.getByRole('button', { name: 'Toggle Menu' }).click();
+  await expect(nav.getByRole('button', { name: 'Programs' })).toHaveAttribute('data-active', 'true');
+  if (isMobile) await page.getByRole('button', { name: 'Toggle Menu' }).click();
+  const main = page.getByRole('main');
+  await main.getByRole('link', { name: 'Safe Journey Sanctum' }).click();
+  await expect(page).toHaveURL(`${origin}${prefix}/initiatives#event-support`);
+  await expect(main.locator('#event-support').getByRole('link', { name: 'Visit SJS' })).toHaveAttribute(
+    'href',
+    'https://safejourneysanctum.org'
+  );
+});
+
+test('contact explains where to ask about conduct concerns', async ({ page }) => {
+  await page.goto(`${prefix}/contact`);
+  await page.getByRole('link', { name: 'Read how HTA handles concerns' }).click();
+  await expect(page).toHaveURL(`${origin}${prefix}/code-of-conduct#raising-a-concern`);
+  await expect(page.locator('#raising-a-concern')).toBeInViewport();
+});
+
+test('wide menus close on Escape and reopen by keyboard', async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto(`${prefix}/`);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  const button = nav.getByRole('button', { name: 'Education' });
+  const link = nav.getByRole('link', { name: 'War on Drugs' });
+  if (isMobile) await button.tap();
+  else await button.hover();
+  await expect(link).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(link).toBeHidden();
+  await button.press('Space');
+  await page.keyboard.press('Tab');
+  await expect(link).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(link).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test('large type keeps navigation accessible at tablet widths', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto(`${prefix}/`);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  const toggle = page.getByRole('button', { name: 'Toggle Menu' });
+  await toggle.click();
+  await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.evaluate(() => {
+    document.documentElement.style.removeProperty('font-size');
+  });
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+  await expect(page.locator('body')).not.toHaveClass(/overflow-hidden/);
 });

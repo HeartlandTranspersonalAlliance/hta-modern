@@ -12,7 +12,7 @@ import nateImage from '~/assets/images/hta/nate-bio.jpg';
 const metadata = {
   title: 'Board of Directors',
   description:
-    'Meet the Heartland Transpersonal Alliance board. We are actively seeking mission-aligned professionals in the Kansas City area.',
+    'Meet the Heartland Transpersonal Alliance board. Learn about our work and how to apply for board service.',
 };
 
 const members = [
@@ -20,19 +20,19 @@ const members = [
     name: 'Dale Morgan',
     role: 'President',
     image: daleImage,
-    bio: 'Licensed EMT with harm-reduction experience across medical and festival teams since 2018, including RGX Medical, The Zendo Project, Lighthouse Medical, Jamcare Medical, NEST, and RaveSafe Kansas City.',
+    bio: 'A licensed EMT, Dale has worked in harm reduction since 2018. That work spans medical and festival teams including RGX Medical, The Zendo Project, Lighthouse Medical, Jamcare Medical, NEST and RaveSafe Kansas City.',
   },
   {
     name: 'Dr. Christine Ziemer',
     role: 'Executive Director',
     image: christineImage,
-    bio: 'Professor of Psychology at Missouri Western State University with peer-counseling and integration leadership experience through The Zendo Project, Fireside Project, and regional psychedelic education networks.',
+    bio: 'Dr. Ziemer teaches psychology at Missouri Western State University. Dr. Ziemer’s work includes peer counseling and integration leadership with The Zendo Project, Fireside Project and regional psychedelic education networks.',
   },
   {
     name: 'Nate Beam',
     role: 'Treasurer',
     image: nateImage,
-    bio: 'Serves as Treasurer and on the Events Committee, bringing experience in community-centered budget coaching and event production to support sustainable organizational operations.',
+    bio: 'Nate serves on the Events Committee and draws on his background in budget coaching and event production to help manage HTA’s finances.',
   },
 ];
 ---
@@ -40,8 +40,8 @@ const members = [
 <Layout metadata={metadata}>
   <HeroText
     tagline="Board of Directors"
-    title="Kansas City leadership"
-    subtitle="We are seeking motivated professionals in community activism, medicine, psychotherapy, social work, and education."
+    title="Meet the HTA board"
+    subtitle="Our board oversees HTA’s programs, finances and partnerships in Kansas City. We welcome first-time board applicants."
     callToAction={{ text: 'Apply Now', href: getPermalink('/board-app') }}
   />
 
@@ -49,11 +49,11 @@ const members = [
     <div class="mb-8 mx-auto grid max-w-3xl gap-6 text-center">
       <div>
         <p class="section-kicker text-center">Governance</p>
-        <h2 class="text-center mt-5 font-heading text-3xl font-medium leading-[1.15] md:text-4xl">Mission stewards</h2>
+        <h2 class="text-center mt-5 font-heading text-3xl font-medium leading-[1.15] md:text-4xl">Board members</h2>
       </div>
       <p class="max-w-3xl text-lg leading-relaxed text-muted">
-        HTA's board supports the organizational systems behind integration, education, harm reduction, and community
-        partnerships.
+        Read the <a class="text-primary underline underline-offset-4" href={getPermalink('/bylaws')}>bylaws</a> to learn
+        how the board makes decisions and what each officer does.
       </p>
     </div>
 
@@ -75,7 +75,7 @@ const members = [
                 <p class="font-semibold text-[var(--hta-link)]">{member.role}</p>
               </div>
             </div>
-            <p class="hta-muted readable-copy mt-5 text-base">{member.bio}</p>
+            <p class="hta-muted readable-copy mx-auto text-center mt-5 text-base">{member.bio}</p>
           </article>
         ))
       }
@@ -83,12 +83,12 @@ const members = [
   </section>
 
   <CallToAction
-    title="Help build the next phase"
-    subtitle="Board service supports governance, community programs, fundraising, partnerships, and responsible public communication. HTA is actively expanding capacity with people who can help steward the next stage."
+    title="Serve on the board"
+    subtitle="We welcome experience in community organizing, medicine, psychotherapy, social work and education. Get in touch if you have questions about the role."
     actions={[
       {
         variant: 'primary',
-        text: 'Apply for Board',
+        text: 'Apply to serve',
         href: getPermalink('/board-app'),
       },
       {

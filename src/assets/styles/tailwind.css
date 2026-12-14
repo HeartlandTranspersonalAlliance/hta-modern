@@ -16,6 +16,7 @@
     color: var(--hta-text);
     background: var(--hta-bg);
     line-height: 1.65;
+    overflow-wrap: anywhere;
   }
   h1,
   h2,
@@ -251,6 +252,10 @@
     position: relative;
     min-height: 100%;
   }
+  .program-card:target {
+    border-color: var(--hta-link);
+    box-shadow: 0 0 0 2px var(--hta-link);
+  }
   .resource-card {
     border-left: 1px solid var(--hta-border);
   }
@@ -300,7 +305,7 @@
   }
   .home-hero {
     position: relative;
-    background: radial-gradient(ellipse at 78% 14%, var(--hta-hero-highlight), transparent 65%), var(--hta-bg);
+    background: radial-gradient(ellipse at 50% 10%, var(--hta-hero-highlight), transparent 65%), var(--hta-bg);
     overflow: hidden;
     border-bottom: 1px solid var(--hta-border);
   }
@@ -308,20 +313,21 @@
     position: relative;
     max-width: 80rem;
     margin: auto;
-    padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 3vw, 1.5rem) clamp(2.5rem, 7vw, 4rem);
+    padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 1.5rem) clamp(2.5rem, 7vw, 4rem);
   }
   .home-hero h1 {
     position: relative;
     max-width: 14ch;
-    font-size: clamp(2.4rem, 5.9vw, 5.3rem);
+    font-size: min(13vw, clamp(2.4rem, 5.5vw, 4.6rem));
     line-height: 1.05;
     font-weight: 500;
     letter-spacing: -0.055em;
   }
   .hero-angle {
     position: absolute;
-    width: 26rem;
-    height: 26rem;
+    width: min(20vw, 18rem);
+    aspect-ratio: 1;
+    opacity: 0.35;
     right: 1.5rem;
     top: 4rem;
     color: var(--hta-border);
@@ -377,26 +383,44 @@
   --tw-prose-td-borders: var(--hta-border);
 }
 
-@media (max-width: 1023px) {
-  #header:has([data-aw-toggle-menu][aria-expanded='true']) {
-    max-height: 100dvh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+/* Use the space available at the reader’s font size to choose a menu. */
+.hta-header {
+  container: hta-header / inline-size;
+}
+.hta-header:has([data-aw-toggle-menu][aria-expanded='true']) {
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@container hta-header (min-width: 60rem) {
+  .hta-desktop-nav {
+    display: flex;
   }
+  .hta-mobile-toggle,
+  [data-aw-mobile-nav] {
+    display: none;
+  }
+}
+@container hta-header (max-width: 18rem) {
+  .hta-brand-name {
+    display: none;
+  }
+  [data-aw-mobile-nav] summary {
+    padding-inline: 0.25rem;
+  }
+  [data-aw-mobile-nav] summary svg {
+    position: static;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 1023px) {
   .hero-angle {
-    width: 18rem;
-    height: 18rem;
-    right: -3rem;
-    top: 6rem;
-    opacity: 0.4;
+    display: none;
   }
 }
 @media (max-width: 639px) {
   .home-hero-inner {
     padding: 3.5rem 1rem 2.5rem;
-  }
-  .hero-angle {
-    display: none;
   }
   .hta-brand-mark {
     width: 3.8rem;
@@ -409,8 +433,7 @@
 #header.scroll .hta-nav-shell {
   border-color: var(--hta-border-strong);
 }
-.dropdown button[aria-expanded='true'] + .dropdown-menu,
-.dropdown:hover .dropdown-menu {
+.dropdown button[aria-expanded='true'] + .dropdown-menu {
   display: block;
 }
 [astro-icon].icon-light > * {

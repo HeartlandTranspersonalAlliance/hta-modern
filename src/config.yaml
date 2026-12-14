@@ -11,7 +11,7 @@ metadata:
   title:
     default: Heartland Transpersonal Alliance
     template: '%s | Heartland Transpersonal Alliance'
-  description: 'A nonprofit building community, education, harm reduction, and integration pathways around the safe, responsible exploration of consciousness.'
+  description: 'Heartland Transpersonal Alliance is a Kansas City nonprofit supporting psychedelic education, peer integration circles and harm reduction at live events.'
   robots:
     index: true
     follow: true

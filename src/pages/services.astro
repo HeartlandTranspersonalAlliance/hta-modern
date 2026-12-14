@@ -4,72 +4,42 @@ import HeroText from '~/components/widgets/HeroText.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 import ProgramCard from '~/components/ui/ProgramCard.astro';
+import { programs } from '~/data/programs';
 
 const metadata = {
-  title: 'Services',
+  title: 'Find a Service',
+  description: 'Find a peer circle, learn about psychedelics or bring harm reduction to a live event in Kansas City.',
 };
-
-const services = [
-  {
-    title: 'Community Education',
-    description: 'Talks, gatherings, and public learning spaces for responsible exploration of consciousness.',
-    icon: 'tabler:school',
-    accent: 'accent-education',
-  },
-  {
-    title: 'Integration Support',
-    description: 'Peer-oriented circles and referral pathways for making meaning after intense experiences.',
-    icon: 'tabler:circles-relation',
-    accent: 'accent-integration',
-  },
-  {
-    title: 'Harm Reduction',
-    description: 'Event support, overdose-prevention resources, and practical safety education for community settings.',
-    icon: 'tabler:lifebuoy',
-    accent: 'accent-harm-reduction',
-  },
-];
 ---
 
 <Layout metadata={metadata}>
   <HeroText
-    tagline="Services"
-    title="Community support pathways"
-    subtitle="HTA coordinates education, integration, and harm-reduction services through aligned regional initiatives."
-    callToAction={{ variant: 'primary', text: 'Explore Initiatives', href: getPermalink('/initiatives') }}
+    tagline="Find a service"
+    title="What are you looking for?"
+    subtitle="Choose a service to learn about the local program that provides it."
   />
 
-  <section class="relative not-prose">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          services.map((service) => (
-            <ProgramCard
-              headingLevel="h2"
-              accent={service.accent}
-              icon={service.icon}
-              title={service.title}
-              description={service.description}
-            />
-          ))
-        }
-      </div>
+  <section class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16 not-prose" aria-label="Services">
+    <div class="grid gap-5 lg:grid-cols-3">
+      {
+        programs.map((program) => (
+          <ProgramCard
+            headingLevel="h2"
+            accent={program.accent}
+            icon={program.icon}
+            title={program.question}
+            description={program.summary}
+            href={`${getPermalink('/initiatives')}#${program.id}`}
+            cta={program.name}
+          />
+        ))
+      }
     </div>
   </section>
 
   <CallToAction
-    title="Start with the right access point"
-    subtitle="Reach out for partnership, education, or board-related questions."
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Contact HTA',
-        href: getPermalink('/contact'),
-      },
-      {
-        text: 'Apply for Board',
-        href: getPermalink('/board-app'),
-      },
-    ]}
+    title="Planning a community event?"
+    subtitle="Tell us about your event and the kind of education or support you’re looking for."
+    actions={[{ variant: 'primary', text: 'Contact HTA', href: getPermalink('/contact') }]}
   />
 </Layout>
