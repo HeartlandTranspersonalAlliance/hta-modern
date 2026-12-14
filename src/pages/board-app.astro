@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
 import Button from '~/components/ui/Button.astro';
 import { boardFormUrl } from '~/data/applications';
 import { getPermalink } from '~/utils/permalinks';
@@ -13,23 +14,17 @@ const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Board%
 ---
 
 <Layout metadata={metadata}>
-  <section class="institutional-band relative not-prose">
-    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-12">
-      <p class="section-kicker">Board Application</p>
-      <h1 class="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] hta-strong md:text-5xl">
-        Apply to join the HTA board
-      </h1>
-      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted md:text-xl">
-        Tell us about your experience, interests, and availability. We review applications on a rolling basis.
-      </p>
-    </div>
-  </section>
-  <section class="px-4 py-14 sm:px-6 md:py-16 mx-auto max-w-5xl not-prose">
+  <HeroText
+    tagline="Board application"
+    title="Apply to join the HTA board"
+    subtitle="Tell us about your experience, interests and availability. We review applications on a rolling basis."
+  />
+  <section class="px-4 py-14 sm:px-6 md:py-16 mx-auto max-w-5xl text-center not-prose">
     <h2 class="text-center hta-section-title">Board of Directors application</h2>
-    <p class="mt-5 readable-copy">
+    <p class="mx-auto mt-5 readable-copy">
       Complete your application in Google Forms. If you need an alternate format, email HTA for help.
     </p>
-    <div class="mt-7 flex flex-wrap gap-4">
+    <div class="mt-7 flex flex-wrap justify-center gap-4">
       <Button variant="primary" href={boardFormUrl}>Open application in Google Forms</Button>
       <Button href={alternateFormatEmail}>Request an alternate format</Button>
     </div>
@@ -40,7 +35,7 @@ const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Board%
 
     <div class="surface-panel mt-8 p-6 md:p-8">
       <h2 class="text-center hta-section-title">Apply on this page</h2>
-      <p class="mt-4 readable-copy">
+      <p class="mx-auto mt-4 readable-copy">
         You can also load the Google Form here. Loading it connects to Google and may use third-party cookies. If it
         does not display, use the direct link above or request an alternate format.
       </p>

@@ -6,35 +6,41 @@ import ProgramCard from '~/components/ui/ProgramCard.astro';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Support HTA',
+  title: 'Ways to Help',
 };
 
 const support = [
   {
-    title: 'Partner',
-    description: 'Coordinate on education, public-health, or community programming needs.',
+    title: 'Partner with HTA',
+    cta: 'Discuss a partnership',
+    href: getPermalink('/contact'),
+    description: 'Work with HTA on a public health project, workshop or community event.',
   },
   {
     title: 'Volunteer',
-    description: 'Help build practical infrastructure for events, outreach, and nonprofit operations.',
+    cta: 'Apply to volunteer',
+    href: getPermalink('/volunteer-app'),
+    description: 'Help with an event, introduce people to our programs or work behind the scenes.',
   },
   {
-    title: 'Serve',
-    description: 'Apply for board service if your background can strengthen HTA governance.',
+    title: 'Serve on the board',
+    cta: 'Apply for board service',
+    href: getPermalink('/board-app'),
+    description: 'Help guide the organization, oversee finances and support community programs.',
   },
 ];
 ---
 
 <Layout metadata={metadata}>
   <HeroText
-    tagline="Support HTA"
-    title="Volunteer, partner, or serve on the board"
-    subtitle="Support community education, integration, and harm reduction in Kansas City."
+    tagline="Ways to help"
+    title="Partner, volunteer or serve on the board"
+    subtitle="Help bring peer support, education and harm reduction to Kansas City."
   />
 
   <section class="relative not-prose">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16">
+      <div class="grid gap-5 lg:grid-cols-3">
         {
           support.map((item) => (
             <ProgramCard
@@ -42,7 +48,8 @@ const support = [
               accent="accent-institutional"
               title={item.title}
               description={item.description}
-              class="resource-card"
+              href={item.href}
+              cta={item.cta}
             />
           ))
         }
@@ -51,8 +58,8 @@ const support = [
   </section>
 
   <CallToAction
-    title="Choose a practical next step"
-    subtitle="Contact HTA about a partnership, apply to volunteer, or apply to serve on the board."
+    title="Which role fits you?"
+    subtitle="Compare volunteer and board roles or contact us with your questions."
     actions={[
       {
         variant: 'primary',

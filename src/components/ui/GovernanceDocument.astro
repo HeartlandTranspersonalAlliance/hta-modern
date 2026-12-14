@@ -57,12 +57,12 @@ const related = [
         </nav>
       </aside>
       <article class="document-body paper-panel min-w-0 p-5 sm:p-8 lg:p-10">
-        <slot />
+        <div class="mx-auto max-w-[66ch]"><slot /></div>
       </article>
     </div>
   </section>
 
-  <section class="resource-stripe not-prose py-12 md:py-14" aria-labelledby="related-documents">
+  <section class="resource-stripe text-center not-prose py-12 md:py-14" aria-labelledby="related-documents">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <h2 id="related-documents" class="hta-section-title">Related reading</h2>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,9 +84,6 @@ const related = [
 </Layout>
 
 <style>
-  .document-body :global(section[id], li[id]) {
-    scroll-margin-top: 7rem;
-  }
   .document-body :global(section + section) {
     margin-block-start: 2.6rem;
     padding-block-start: 2.3rem;
@@ -103,7 +100,6 @@ const related = [
   }
   .document-body :global(p),
   .document-body :global(li) {
-    max-width: 66ch;
     line-height: 1.75;
   }
   .document-body :global(p + p),

@@ -1,7 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Steps2 from '~/components/widgets/Steps2.astro';
+import { getPermalink } from '~/utils/permalinks';
 import ProgramCard from '~/components/ui/ProgramCard.astro';
 
 const metadata = {
@@ -10,29 +10,26 @@ const metadata = {
 
 const values = [
   {
-    title: 'Community First',
-    description:
-      'We build accessible spaces where people can connect, process, and learn without stigma or gatekeeping.',
+    title: 'Community',
+    description: 'We welcome people who want to ask questions and share experiences without fear of judgment.',
     icon: 'tabler:users-group',
     accent: 'accent-community',
   },
   {
-    title: 'Evidence-Informed Practice',
-    description:
-      'Programs are informed by clinical insight, lived experience, and emerging best practices in harm reduction.',
+    title: 'Evidence',
+    description: 'Our programs draw on research, clinical knowledge and the experiences of people in our community.',
     icon: 'tabler:flask-2',
     accent: 'accent-research',
   },
   {
-    title: 'Responsible Integration',
-    description:
-      'We prioritize what happens after intense experiences: integration, support, and sustainable well-being.',
+    title: 'Integration',
+    description: 'Peer circles give people a place to reflect on intense experiences and what they mean in daily life.',
     icon: 'tabler:circles-relation',
     accent: 'accent-integration',
   },
   {
-    title: 'Harm-Reduction Clarity',
-    description: 'Safety information should be direct, practical, and easy to act on in community settings.',
+    title: 'Harm reduction',
+    description: 'We teach practical ways to reduce risks and respond when someone needs help at an event.',
     icon: 'tabler:lifebuoy',
     accent: 'accent-harm-reduction',
   },
@@ -42,29 +39,10 @@ const values = [
 <Layout metadata={metadata}>
   <HeroText
     tagline="About HTA"
-    title="Mission-aligned nonprofit leadership"
-    subtitle="Heartland Transpersonal Alliance advances safe, responsible exploration of consciousness through community, education, harm reduction, and integration."
+    title="Heartland Transpersonal Alliance"
+    subtitle="We’re a Kansas City nonprofit that helps people explore consciousness responsibly through education, peer support and harm reduction."
+    callToAction={{ text: 'Explore initiatives', href: getPermalink('/initiatives') }}
   />
-
-  <section class="relative not-prose">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
-      <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-        <div>
-          <p class="section-kicker text-center">Mission</p>
-          <h2 class="text-center mt-5 font-heading text-3xl font-semibold leading-[1.08] md:text-4xl">
-            A regional nonprofit home for careful consciousness work.
-          </h2>
-        </div>
-        <div class="paper-panel p-6 md:p-8">
-          <p class="text-lg leading-relaxed text-muted md:text-xl">
-            HTA exists to strengthen the community systems around education, harm reduction, and integration. The
-            organization gives related initiatives a durable structure for governance, partnerships, and responsible
-            public communication.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="resource-stripe relative not-prose">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
@@ -91,23 +69,22 @@ const values = [
     </div>
   </section>
 
-  <Steps2
-    title="How HTA operates"
-    subtitle="A practical model for long-term organizational impact."
-    items={[
-      {
-        title: 'Build trusted programs',
-        description: 'Launch and support initiatives that serve the Kansas City community with clear safety standards.',
-      },
-      {
-        title: 'Develop partnerships',
-        description:
-          'Coordinate with educators, clinicians, and local leaders to improve reach and continuity of care.',
-      },
-      {
-        title: 'Strengthen governance',
-        description: 'Expand board capacity and organizational systems that keep the mission stable over time.',
-      },
-    ]}
-  />
+  <section class="mx-auto max-w-3xl px-4 py-12 text-center md:py-16">
+    <h2 class="hta-section-title">How HTA works</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed">
+      We work with educators, clinicians and community leaders to offer local programs. Our <a
+        class="text-primary underline underline-offset-4"
+        href={getPermalink('/board')}>board of directors</a
+      >
+      oversees the programs and manages HTA’s finances.
+    </p>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed">
+      Read our <a class="text-primary underline underline-offset-4" href={getPermalink('/bylaws')}>bylaws</a> to see how
+      we make decisions. Our <a
+        class="text-primary underline underline-offset-4"
+        href={getPermalink('/code-of-conduct')}>code of conduct</a
+      >
+      explains what we expect from people working with HTA and how to raise a concern.
+    </p>
+  </section>
 </Layout>
